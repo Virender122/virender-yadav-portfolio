@@ -59,9 +59,9 @@ export const portfolioData: PortfolioData = {
   gitHub: "https://github.com/Virender122",
   location: "Noida / Meerut, India",
   summary:
-    "MERN Full Stack Developer with 1.7 years of experience in React.js, Node.js, MongoDB, and MySQL, building responsive and scalable web applications. Experienced in API development, authentication, AWS deployment, CI/CD pipelines, and collaborating with cross-functional teams to deliver business-driven solutions.",
+    "MERN Full Stack Developer with 2+ years of experience in React.js, Node.js, MongoDB, and MySQL, building responsive and scalable web applications. Experienced in API development, authentication, AWS deployment, CI/CD pipelines, and collaborating with cross-functional teams to deliver business-driven solutions.",
   highlights: [
-    { label: "Years Experience", value: "1.7+" },
+    { label: "Years Experience", value: "2+" },
     { label: "MERN Stack Expertise", value: "Full Stack" },
     { label: "Web Applications", value: "Scalable" },
   ],
@@ -98,7 +98,7 @@ export const portfolioData: PortfolioData = {
     {
       company: "SourceryIT",
       role: "MERN Developer",
-      duration: "Dec 2024 – Present",
+      duration: "Nov 2024 – Present",
       location: "Noida",
       highlights: [
         "Delivered scalable full-stack applications using React.js, Next.js, Node.js, and databases.",

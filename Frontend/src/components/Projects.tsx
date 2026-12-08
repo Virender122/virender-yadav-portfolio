@@ -38,17 +38,6 @@ export default function Projects() {
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="inline-block px-3 py-1 rounded-full bg-cyber-cyan/10 border border-cyber-cyan/30 mb-3"
-          >
-            <span className="font-mono text-xs text-cyber-cyan tracking-widest font-semibold uppercase">
-              04 // Showcase
-            </span>
-          </motion.div>
           
           <motion.h2
             initial={{ opacity: 0, y: 20 }}

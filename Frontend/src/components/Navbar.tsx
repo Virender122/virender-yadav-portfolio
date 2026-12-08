@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Terminal, Code, Download } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import resumePDF from "../data/virender-yadav-resume.pdf";
+import resumePDF from "../data/Mern_virender_yadav.pdf";
+import ThemeToggle from "./ThemeToggle";
 
 interface NavbarProps {
   activeSection: string;
@@ -93,7 +94,8 @@ export default function Navbar({ activeSection, onNavClick }: NavbarProps) {
 
           {/* Call to Action & Availability Indicator */}
           <div className="hidden md:flex items-center gap-4">
-            <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <div className="hidden xl:flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-lime opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyber-lime shadow-[0_0_8px_#39FF14]"></span>
@@ -103,7 +105,7 @@ export default function Navbar({ activeSection, onNavClick }: NavbarProps) {
 
             <a
               href={resumePDF}
-              download="Virender-Yadav-Resume.pdf"
+              download="Mern_virender_yadav.pdf"
               className="relative group px-5 py-2 font-display text-sm font-bold tracking-wide text-white bg-transparent border border-cyber-cyan rounded-lg overflow-hidden cursor-pointer shadow-[0_0_10px_rgba(0,245,255,0.2)] transition-all duration-300 hover:border-cyber-lime hover:shadow-neon-cyan"
             >
               <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-cyber-cyan to-cyber-lime opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
@@ -115,7 +117,7 @@ export default function Navbar({ activeSection, onNavClick }: NavbarProps) {
 
             <button
               onClick={() => handleItemClick("contact")}
-              className="relative group px-5 py-2 font-display text-sm font-bold tracking-wide text-white bg-transparent border border-cyber-purple rounded-lg overflow-hidden cursor-pointer shadow-[0_0_10px_rgba(157,78,221,0.2)] transition-all duration-300 hover:border-cyber-cyan hover:shadow-neon-cyan"
+              className="relative group px-5 py-2 font-display text-sm font-bold tracking-wide text-white bg-transparent border border-cyber-purple rounded-lg overflow-hidden cursor-pointer shadow-[0_0_10px_rgba(255,0,255,0.2)] transition-all duration-300 hover:border-cyber-cyan hover:shadow-neon-purple"
             >
               <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-cyber-purple to-cyber-cyan opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
               <span className="relative flex items-center gap-1">
@@ -126,7 +128,8 @@ export default function Navbar({ activeSection, onNavClick }: NavbarProps) {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-lg text-text-secondary hover:text-white focus:outline-none focus:ring-1 focus:ring-cyber-cyan/50 cursor-pointer"
@@ -166,7 +169,7 @@ export default function Navbar({ activeSection, onNavClick }: NavbarProps) {
               <div className="pt-4 px-4 space-y-2">
                 <a
                   href={resumePDF}
-                  download="Virender-Yadav-Resume.pdf"
+                  download="Mern_virender_yadav.pdf"
                   className="w-full py-3 flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyber-cyan to-cyber-lime font-display font-bold text-black text-center cursor-pointer shadow-neon-cyan hover:scale-[1.02] transition-transform duration-200"
                 >
                   <Download className="w-5 h-5" />

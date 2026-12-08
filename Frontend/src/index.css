@@ -15,12 +15,70 @@
   --color-cyber-pink: #FF007F;
   --color-text-primary: #FFFFFF;
   --color-text-secondary: #B8B8D1;
-  
+  /* `white`/`black` are swapped in light mode so every text-white / bg-white/5 flips automatically */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  /* Text on gradient/accent buttons – stays white in both themes */
+  --color-on-accent: #FFFFFF;
+
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 8s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-scanline: scanline 8s linear infinite;
   --animate-grid-scroll: gridscroll 24s linear infinite;
 }
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ---------- Theme tokens ---------- */
+:root {
+  --light-intensity: 1;
+  --light-blend: screen;
+  --portrait-filter: saturate(0.95) contrast(1.08) brightness(0.9);
+  --glass-line: color-mix(in srgb, var(--color-white) 3%, transparent);
+}
+
+:root[data-theme="light"] {
+  --color-cyber-bg-primary: #f3f5fb;
+  --color-cyber-bg-secondary: #e6eaf4;
+  --color-cyber-card: rgba(255, 255, 255, 0.75);
+  --color-cyber-cyan: #0891b2;
+  --color-cyber-purple: #7c3aed;
+  --color-cyber-lime: #15803d;
+  --color-cyber-pink: #db2777;
+  --color-text-primary: #0b1020;
+  --color-text-secondary: #475569;
+  --color-white: #0b1020;
+  --color-black: #ffffff;
+
+  --light-intensity: 0.7;
+  --light-blend: normal;
+  --portrait-filter: saturate(1) contrast(1.02) brightness(1.02);
+  --glass-line: rgba(11, 16, 32, 0.04);
+}
+
+:root[data-theme="dark"] {
+  --color-cyber-bg-primary: #070914;
+  --color-cyber-bg-secondary: #101426;
+  --color-cyber-card: rgba(18, 24, 43, 0.72);
+  --color-cyber-cyan: #22d3ee;
+  --color-cyber-purple: #a78bfa;
+  --color-cyber-lime: #86efac;
+  --color-cyber-pink: #f472b6;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #a9b2c7;
+}
+
+/* Neon glows look muddy on a light page – tone them down */
+:root[data-theme="light"] .text-neon-cyan,
+:root[data-theme="light"] .text-neon-purple,
+:root[data-theme="light"] .text-neon-lime {
+  text-shadow: none;
+}
+:root[data-theme="light"] .shadow-neon-cyan { box-shadow: 0 6px 20px rgba(8, 145, 178, 0.25); }
+:root[data-theme="light"] .shadow-neon-purple { box-shadow: 0 6px 20px rgba(124, 58, 237, 0.25); }
+:root[data-theme="light"] .shadow-neon-lime { box-shadow: 0 6px 20px rgba(21, 128, 61, 0.25); }
 
 @keyframes float {
   0%, 100% {
@@ -110,10 +168,17 @@
 
 /* Glassmorphic card base */
 @utility glass-card {
-  background: rgba(10, 10, 25, 0.7);
+  background: color-mix(in srgb, var(--color-cyber-bg-secondary) 70%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--color-white) 5%, transparent);
+}
+
+@utility glass-grid {
+  background-image:
+    linear-gradient(to right, var(--glass-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glass-line) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 /* Custom scrollbar */
@@ -121,7 +186,7 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050510;
+  background: var(--color-cyber-bg-primary);
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(157, 78, 221, 0.3);
@@ -157,7 +222,7 @@
 .board-surface {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top left, rgba(0, 245, 255, 0.08), transparent 32%), linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+  background: radial-gradient(circle at top left, rgba(0, 245, 255, 0.08), transparent 32%), linear-gradient(135deg, color-mix(in srgb, var(--color-white) 6%, transparent), color-mix(in srgb, var(--color-white) 1%, transparent));
   opacity: 0.95;
 }
 
@@ -174,8 +239,8 @@
   min-height: 0;
   aspect-ratio: 1;
   border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
+  background: color-mix(in srgb, var(--color-white) 4%, transparent);
   padding: 0.85rem;
   display: flex;
   flex-direction: column;
@@ -184,7 +249,7 @@
 }
 
 .board-cell:nth-child(odd) {
-  background: rgba(255, 255, 255, 0.055);
+  background: color-mix(in srgb, var(--color-white) 5.5%, transparent);
 }
 
 .board-spot {
@@ -286,9 +351,9 @@
   width: 100%;
   height: 100%;
   border-radius: 1.5rem;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--color-white) 15%, transparent), color-mix(in srgb, var(--color-white) 3%, transparent));
+  border: 1px solid color-mix(in srgb, var(--color-white) 12%, transparent);
+  box-shadow: inset 0 0 30px color-mix(in srgb, var(--color-white) 8%, transparent);
 }
 
 .dice-face::before {
@@ -296,7 +361,7 @@
   position: absolute;
   inset: 0;
   border-radius: 1.5rem;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.22), transparent 40%);
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--color-white) 22%, transparent), transparent 40%);
 }
 
 .dice-front {
@@ -316,7 +381,7 @@
   justify-content: center;
   font-size: 1.35rem;
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.88);
+  color: color-mix(in srgb, var(--color-white) 88%, transparent);
   opacity: 0.15;
 }
 
@@ -324,8 +389,8 @@
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, var(--color-white) 95%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-white) 75%, transparent);
   position: relative;
 }
 
@@ -349,8 +414,194 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #050510;
-  color: #FFFFFF;
+  background-color: var(--color-cyber-bg-primary);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- 3D portrait (hero profile card) ---------- */
+.portrait-stage {
+  perspective: 1100px;
+  perspective-origin: 50% 35%;
+}
+
+.portrait-rig {
+  transform-style: preserve-3d;
+  animation: portrait-float 9s ease-in-out infinite;
+}
+
+@keyframes portrait-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* The light source behind the subject */
+.portrait-backlight {
+  position: absolute;
+  width: 110%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-white) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-cyber-cyan) 60%, transparent) 14%,
+    color-mix(in srgb, var(--color-cyber-purple) 40%, transparent) 34%,
+    transparent 62%
+  );
+  filter: blur(24px);
+  opacity: var(--light-intensity);
+  animation: backlight-pulse 5s ease-in-out infinite;
+}
+
+:root[data-theme="light"] .portrait-backlight {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    color-mix(in srgb, var(--color-cyber-cyan) 45%, transparent) 18%,
+    color-mix(in srgb, var(--color-cyber-purple) 30%, transparent) 36%,
+    transparent 62%
+  );
+}
+
+@keyframes backlight-pulse {
+  0%, 100% { opacity: calc(var(--light-intensity) * 0.85); scale: 1; }
+  50% { opacity: var(--light-intensity); scale: 1.08; }
+}
+
+/* Rotating god-rays, centred on the light source */
+.portrait-rays-wrap {
+  position: absolute;
+  width: 220%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  mix-blend-mode: var(--light-blend);
+  opacity: calc(var(--light-intensity) * 0.9);
+}
+
+.portrait-rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--color-cyber-cyan) 35%, transparent) 0deg 3deg,
+    transparent 3deg 14deg,
+    color-mix(in srgb, var(--color-cyber-purple) 30%, transparent) 14deg 16deg,
+    transparent 16deg 26deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 18%, transparent 48%);
+  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.6) 18%, transparent 48%);
+  animation: rays-spin 60s linear infinite;
+}
+
+@keyframes rays-spin {
+  to { rotate: 360deg; }
+}
+
+/* The photo – oversized so tilting never shows an edge, faded at the sides so the light shows through */
+.portrait-image {
+  position: absolute;
+  left: -8%;
+  top: -6%;
+  width: 116%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 8%;
+  filter: var(--portrait-filter);
+  -webkit-mask-image: radial-gradient(ellipse 46% 78% at 50% 40%, #000 52%, rgba(0, 0, 0, 0.55) 70%, transparent 92%);
+  mask-image: radial-gradient(ellipse 46% 78% at 50% 40%, #000 52%, rgba(0, 0, 0, 0.55) 70%, transparent 92%);
+  user-select: none;
+}
+
+/* Light spilling over the shoulders/head from behind */
+.portrait-rim {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: var(--light-blend);
+  opacity: calc(var(--light-intensity) * 0.9);
+}
+
+/* A slow diagonal light sweep */
+.portrait-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in srgb, var(--color-white) 10%, transparent) 48%,
+    transparent 60%
+  );
+  background-size: 250% 100%;
+  mix-blend-mode: var(--light-blend);
+  animation: sheen-sweep 7s ease-in-out infinite;
+}
+
+@keyframes sheen-sweep {
+  0% { background-position: 130% 0; }
+  60%, 100% { background-position: -30% 0; }
+}
+
+/* Fade to the page colour so the name and contact info stay readable */
+.portrait-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top,
+      var(--color-cyber-bg-primary) 0%,
+      color-mix(in srgb, var(--color-cyber-bg-primary) 92%, transparent) 38%,
+      color-mix(in srgb, var(--color-cyber-bg-primary) 35%, transparent) 58%,
+      transparent 75%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-cyber-bg-primary) 55%, transparent) 0%, transparent 16%);
+}
+
+/* ---------- Hero light beams ---------- */
+.hero-beams {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: var(--light-blend);
+  opacity: var(--light-intensity);
+}
+
+.hero-beam {
+  position: absolute;
+  top: -20%;
+  right: 18%;
+  width: 22vw;
+  height: 140%;
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-cyber-cyan) 22%, transparent),
+    transparent 70%
+  );
+  filter: blur(28px);
+  animation: beam-sway 12s ease-in-out infinite;
+}
+
+.hero-beam--1 { rotate: 22deg; }
+.hero-beam--2 {
+  rotate: 8deg;
+  width: 14vw;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-cyber-purple) 24%, transparent), transparent 70%);
+  animation-delay: -4s;
+}
+.hero-beam--3 { rotate: -10deg; width: 10vw; animation-delay: -8s; opacity: 0.7; }
+
+@keyframes beam-sway {
+  0%, 100% { translate: 0 0; opacity: 0.7; }
+  50% { translate: -4vw 0; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-rig,
+  .portrait-backlight,
+  .portrait-rays,
+  .portrait-sheen,
+  .hero-beam {
+    animation: none;
+  }
 }
 
 /* Celebration/Confetti Animation */
@@ -418,4 +669,81 @@ body {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
+}
+
+/* ---------- Hero portrait background ---------- */
+.hero-portrait-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.72;
+}
+
+.hero-portrait {
+  width: min(62vw, 820px);
+  height: 94%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: var(--portrait-filter);
+  -webkit-mask-image: radial-gradient(ellipse 58% 72% at 50% 43%, #000 48%, rgba(0, 0, 0, 0.78) 67%, transparent 92%);
+  mask-image: radial-gradient(ellipse 58% 72% at 50% 43%, #000 48%, rgba(0, 0, 0, 0.78) 67%, transparent 92%);
+  user-select: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-portrait-wrap {
+    justify-content: flex-end;
+    padding-right: 7%;
+  }
+
+  .hero-portrait {
+    width: min(48vw, 760px);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-portrait-wrap {
+    align-items: flex-start;
+    padding-top: 4rem;
+    opacity: 0.38;
+  }
+
+  .hero-portrait {
+    width: 100%;
+    height: 72%;
+    object-position: center 12%;
+  }
+}
+
+/* Premium dark-mode atmosphere */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(34, 211, 238, 0.07), transparent 24rem),
+    radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.08), transparent 28rem),
+    var(--color-cyber-bg-primary);
+}
+
+:root[data-theme="dark"] .glass-card,
+:root[data-theme="dark"] .board-card,
+:root[data-theme="dark"] .board-surface {
+  border-color: rgba(190, 210, 255, 0.1);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme="dark"] .cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.035) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .text-neon-cyan {
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.28), 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+:root[data-theme="dark"] .text-neon-purple {
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.28), 0 0 24px rgba(167, 139, 250, 0.12);
 }

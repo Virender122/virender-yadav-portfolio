@@ -28,18 +28,6 @@ export default function About() {
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="inline-block px-3 py-1 rounded-full bg-cyber-purple/10 border border-cyber-purple/30 mb-3"
-          >
-            <span className="font-mono text-xs text-cyber-purple tracking-widest font-semibold uppercase">
-              01 // Profile Summary
-            </span>
-          </motion.div>
-          
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +73,7 @@ export default function About() {
                 </p>
                 
                 <p className="text-text-secondary leading-relaxed font-sans text-sm sm:text-base">
-                  Throughout my 1.7 years as a full stack engineer, my focus has been on designing highly efficient APIs, building pixel-perfect frontends, and launching production-ready systems on reliable platforms. I thrive in collaborative team environments and actively build code that drives client success.
+                  Throughout my 2+ years as a full stack engineer, my focus has been on designing highly efficient APIs, building pixel-perfect frontends, and launching production-ready systems on reliable platforms. I thrive in collaborative team environments and actively build code that drives client success.
                 </p>
               </div>
             </div>
